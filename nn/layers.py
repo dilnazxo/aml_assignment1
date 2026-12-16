@@ -8,3 +8,24 @@ class Param:
 
     def zero_grad(self):
         self.grad.fill(0)
+
+
+class FullyConnected:
+    def __init__(self, in_features, out_features, rng):
+        self.W = Param(
+            rng.standard_normal((in_features, out_features))
+            * np.sqrt(2 / in_features)
+        )
+        self.b = Param(np.zeros(out_features))
+
+    def forward(self, x):
+        self.x = x
+        return x @ self.W.value + self.b.value
+
+    def backward(self, g):
+        self.W.grad += self.x.T @ g
+        self.b.grad += g.sum(axis=0)
+        return g @ self.W.value.T
+
+    def parameters(self):
+        return [self.W, self.b]
