@@ -29,3 +29,13 @@ class FullyConnected:
 
     def parameters(self):
         return [self.W, self.b]
+class ReLU:
+    def forward(self, x):
+        self.mask = x > 0
+        return np.maximum(0, x)
+
+    def backward(self, g):
+        return g * self.mask
+
+    def parameters(self):
+        return []
