@@ -58,3 +58,45 @@ class Dropout:
 
     def parameters(self):
         return []
+class BatchNorm1d:
+    def __init__(self, features, eps=1e-5, momentum=0.1):
+        self.gamma = Param(np.ones(features))
+        self.beta = Param(np.zeros(features))
+        self.running_mean = np.zeros(features)
+        self.running_var = np.ones(features)
+        self.eps = eps
+        self.momentum = momentum
+        self.training = True
+
+    def forward(self, x):
+        if self.training:
+            mean = x.mean(axis=0)
+            var = x.var(axis=0)
+
+            m = self.momentum
+            self.running_mean = (1 - m) * self.running_mean + m * mean
+            self.running_var = (1 - m) * self.running_var + m * var
+        else:
+            mean = self.running_mean
+            var = self.running_var
+
+        self.std = np.sqrt(var + self.eps)
+        self.x_hat = (x - mean) / self.std
+
+        return self.gamma.value * self.x_hat + self.beta.value
+
+    def backward(self, g):
+        self.gamma.grad += (g * self.x_hat).sum(axis=0)
+        self.beta.grad += g.sum(axis=0)
+
+        dx = g * self.gamma.value / self.std
+
+        if self.training:
+            dx = dx - dx.mean(axis=0) - self.x_hat * (
+                dx * self.x_hat
+            ).mean(axis=0)
+
+        return dx
+
+    def parameters(self):
+        return [self.gamma, self.beta]
