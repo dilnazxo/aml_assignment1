@@ -16,3 +16,11 @@ def softmax_with_cross_entropy(logits, targets):
     grad /= n
 
     return loss, grad
+def l2_regularization(params, reg):
+    loss = 0.0
+
+    for p in params:
+        loss += 0.5 * reg * np.sum(p.value ** 2)
+        p.grad += reg * p.value
+
+    return loss
