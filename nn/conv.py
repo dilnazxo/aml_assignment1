@@ -87,3 +87,37 @@ class Conv2d:
 
     def parameters(self):
         return [self.W, self.b]
+class MaxPool2d:
+    def __init__(self, kernel_size=2, stride=2):
+        self.k = kernel_size
+        self.stride = stride
+
+    def forward(self, x):
+        self.shape = x.shape
+        n, c, h, w = x.shape
+
+        cols, self.h, self.w = im2col(
+            x.reshape(n * c, 1, h, w),
+            self.k, self.stride, 0
+        )
+
+        self.indices = cols.argmax(axis=1)
+
+        return cols.max(axis=1).reshape(
+            n, c, self.h, self.w
+        )
+
+    def backward(self, g):
+        n, c, h, w = self.shape
+
+        dcols = np.zeros((g.size, self.k ** 2))
+        dcols[np.arange(g.size), self.indices] = g.ravel()
+
+        return col2im(
+            dcols, (n * c, 1, h, w),
+            self.k, self.stride, 0,
+            self.h, self.w
+        ).reshape(self.shape)
+
+    def parameters(self):
+        return []
