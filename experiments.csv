@@ -1,0 +1,2 @@
+date,model,split,epochs,lr,batch_size,dropout,l2,val_accuracy,time_seconds
+2026-12-17T20:50:59.196427,MLP,track,60,0.001,128,0.2,1e-05,0.860075329566855,467.7486660480499
