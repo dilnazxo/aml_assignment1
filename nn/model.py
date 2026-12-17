@@ -1,4 +1,6 @@
 from nn.layers import FullyConnected, BatchNorm1d, ReLU, Dropout
+from nn.conv import Conv2d, MaxPool2d
+from nn.layers import Flatten
 class Sequential:
     def __init__(self, layers):
         self.layers = layers
@@ -36,4 +38,21 @@ def build_mlp(input_size, hidden_size, num_classes, rng, p=0.2):
         BatchNorm1d(hidden_size),
         ReLU(),
         FullyConnected(hidden_size, num_classes, rng)
+    ])
+def build_cnn(rng, p=0.2):
+    return Sequential([
+        Conv2d(3, 16, 3, rng, stride=2, padding=1),
+        ReLU(),
+        MaxPool2d(2, 2),
+
+        Conv2d(16, 32, 3, rng, padding=1),
+        ReLU(),
+        MaxPool2d(2, 2),
+
+        Flatten(),
+        FullyConnected(512, 150, rng),
+        BatchNorm1d(150),
+        ReLU(),
+        Dropout(p, rng),
+        FullyConnected(150, 43, rng)
     ])

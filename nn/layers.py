@@ -100,3 +100,13 @@ class BatchNorm1d:
 
     def parameters(self):
         return [self.gamma, self.beta]
+class Flatten:
+    def forward(self, x):
+        self.shape = x.shape
+        return x.reshape(len(x), -1)
+
+    def backward(self, g):
+        return g.reshape(self.shape)
+
+    def parameters(self):
+        return []
