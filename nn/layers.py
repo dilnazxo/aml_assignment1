@@ -39,3 +39,22 @@ class ReLU:
 
     def parameters(self):
         return []
+class Dropout:
+    def __init__(self, p, rng):
+        self.p = p
+        self.rng = rng
+        self.training = True
+
+    def forward(self, x):
+        if not self.training:
+            self.mask = np.ones_like(x)
+        else:
+            self.mask = (self.rng.random(x.shape) >= self.p) / (1 - self.p)
+
+        return x * self.mask
+
+    def backward(self, g):
+        return g * self.mask
+
+    def parameters(self):
+        return []
