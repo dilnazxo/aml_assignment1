@@ -1,2 +1,14 @@
-date,model,split,epochs,lr,batch_size,dropout,l2,val_accuracy,time_seconds
-2026-12-17T20:50:59.196427,MLP,track,60,0.001,128,0.2,1e-05,0.860075329566855,467.7486660480499
+date,model,split,epochs,lr,batch_size,dropout,l2,val_accuracy,time_seconds,experiment,optimizer,weight_decay,dataset,seed,augmentation,recorded_date
+2026-12-17T20:50:59.196427,MLP,track,60.0,0.001,128,0.2,1e-05,0.860075329566855,467.7486660480499,NumPy MLP baseline,Adam,,GTSRB,2985,None,2026-12-17
+,PyTorch CNN,track,30.0,0.001,128,0.3,,0.9774011299435028,138.13856529991608,Baseline CNN,AdamW,0.0001,GTSRB,2985,None,2026-12-18
+,PyTorch CNN,track,30.0,0.001,128,0.3,,0.9734463276836158,183.35566619999008,Strong augmentation,AdamW,0.0001,GTSRB,2985,"Rotation 15°, translation 0.1, scale 0.9-1.1, color jitter 0.2",2026-12-18
+,PyTorch CNN,track,50.0,0.001,128,0.3,,0.9858757062146892,600.578826199926,Mild augmentation,AdamW,0.0001,GTSRB,2985,"Rotation 7°, translation 0.05, scale 0.95-1.05, color jitter 0.1",2026-12-18
+,MLP-8,random,100.0,0.01,800,0.0,,0.8899999856948853,2.1035996999708004,ReLU geometry,Adam,,make_moons,2985,None,2026-12-18
+,MLP-32,random,100.0,0.01,800,0.0,,0.9649999737739563,6.927350900019519,ReLU geometry,Adam,,make_moons,2985,None,2026-12-18
+,MLP-128,random,100.0,0.01,800,0.0,,0.9900000095367432,23.0679096999811,ReLU geometry,Adam,,make_moons,2985,None,2026-12-18
+,MLP-16-16,random,100.0,0.01,800,0.0,,0.9950000047683716,5.564058099989779,ReLU geometry,Adam,,make_moons,2985,None,2026-12-18
+,PyTorch CNN,Random split,10.0,0.001,128,0.3,,0.9969868173258004,36.52375439996831,Split comparison,AdamW,0.0001,GTSRB,2985,"Rotation 7°, translation 0.05, scale 0.95-1.05, color jitter 0.1",2026-12-19
+,PyTorch CNN,Track split,10.0,0.001,128,0.3,,0.9687382297551789,34.09535880002659,Split comparison,AdamW,0.0001,GTSRB,2985,"Rotation 7°, translation 0.05, scale 0.95-1.05, color jitter 0.1",2026-12-19
+,NumPy CNN,track,,0.001,64,0.2,1e-05,0.835,,Stride 2,Adam,,GTSRB,2985,"Brightness, contrast, translation",
+,NumPy CNN,track,,0.001,64,0.2,1e-05,0.9243,,Stride 1,Adam,,GTSRB,2985,"Brightness, contrast, translation",
+,PyTorch CNN,track,50.0,0.001,128,0.3,,0.982109,175.64322840009117,Weighted cross-entropy,AdamW,0.0001,GTSRB,2985,"Rotation 7°, translation 0.05, scale 0.95-1.05, color jitter 0.1",2026-12-18
