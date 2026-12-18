@@ -1,0 +1,3 @@
+Model,Accuracy,Balanced Accuracy
+Without weighting,0.9858757062146892,0.9843185826519159
+With weighting,0.9821092278719398,0.9797930156263488
