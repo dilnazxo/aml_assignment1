@@ -1,0 +1,4 @@
+Experiment,Epochs,Best validation accuracy,Training time (s)
+Baseline CNN,30,0.9774011299435028,138.13856529991608
+Strong augmentation,30,0.9734463276836158,183.35566619999008
+Mild augmentation,50,0.9858757062146892,600.578826199926
