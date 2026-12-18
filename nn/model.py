@@ -41,7 +41,7 @@ def build_mlp(input_size, hidden_size, num_classes, rng, p=0.2):
     ])
 def build_cnn(rng, p=0.2):
     return Sequential([
-        Conv2d(3, 16, 3, rng, stride=2, padding=1),
+        Conv2d(3, 16, 3, rng, stride=1, padding=1),
         ReLU(),
         MaxPool2d(2, 2),
 
@@ -50,7 +50,7 @@ def build_cnn(rng, p=0.2):
         MaxPool2d(2, 2),
 
         Flatten(),
-        FullyConnected(512, 150, rng),
+        FullyConnected(2048, 150, rng),
         BatchNorm1d(150),
         ReLU(),
         Dropout(p, rng),
